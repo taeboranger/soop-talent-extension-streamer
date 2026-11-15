@@ -1,0 +1,84 @@
+/* 게시판에 주입되는 달란트 지급 버튼.
+   SOOP 페이지 위에 얹히므로 상속을 끊고 자체 값만 쓴다.
+   추천·답글 버튼 옆에 놓이므로 그 줄의 높이를 무너뜨리지 않게 맞춘다. */
+
+.sooptalent-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+button.sooptalent-award {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: #1a56db;
+  color: #ffffff;
+  font: 600 12px/1 "Pretendard", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter .12s ease, background-color .12s ease;
+}
+
+button.sooptalent-award:hover:not(:disabled) { filter: brightness(1.12); }
+button.sooptalent-award:focus-visible { outline: 2px solid #1a56db; outline-offset: 2px; }
+
+button.sooptalent-award[data-state="busy"] {
+  background: #6b7280;
+  cursor: progress;
+}
+
+button.sooptalent-award[data-state="done"] {
+  background: transparent;
+  border-color: #1a7f52;
+  color: #1a7f52;
+  cursor: default;
+}
+
+button.sooptalent-award[data-state="error"] {
+  background: transparent;
+  border-color: #b3261e;
+  color: #b3261e;
+}
+
+.sooptalent-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2147483647;
+  max-width: min(480px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #29313d;
+  color: #fff;
+  font: 500 13px/1.45 "Pretendard", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.sooptalent-toast[data-tone="bad"] { background: #b3261e; }
+.sooptalent-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-color-scheme: dark) {
+  button.sooptalent-award { background: #6aa4ff; color: #0b1220; }
+  button.sooptalent-award:focus-visible { outline-color: #6aa4ff; }
+  button.sooptalent-award[data-state="done"]  { background: transparent; border-color: #63cd97; color: #63cd97; }
+  button.sooptalent-award[data-state="error"] { background: transparent; border-color: #f2837b; color: #f2837b; }
+  button.sooptalent-award[data-state="busy"]  { background: #4b5563; color: #e4e8f0; }
+  .sooptalent-toast { background: #2f3745; }
+  .sooptalent-toast[data-tone="bad"] { background: #8c2420; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.sooptalent-award { transition: none; }
+}

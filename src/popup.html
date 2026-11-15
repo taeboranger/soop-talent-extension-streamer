@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>SoopTalent</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 330px; padding: 14px; }
+    .social { display: flex; flex-direction: column; gap: 6px; }
+    .divider { display: flex; align-items: center; gap: 8px;
+               color: var(--fg-muted); font-size: 12px; margin: 2px 0; }
+    .divider::before, .divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--line); }
+  </style>
+</head>
+<body>
+  <div class="stack">
+    <div class="row-between">
+      <h1>SoopTalent</h1>
+      <span id="state" class="badge warn">확인 중</span>
+    </div>
+
+    <div id="message" class="notice"></div>
+
+    <!-- 로그인 전 -->
+    <section id="authView" hidden>
+      <div class="card stack">
+        <div class="social" id="socialButtons"></div>
+        <p class="small muted" id="socialHelp" style="margin:0" hidden>
+          로그인 제공자를 설정 중입니다. 잠시 후 다시 열어 주세요.
+        </p>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">
+        처음이신가요? <a href="guide.html" target="_blank">설치·등록 가이드</a>
+      </p>
+    </section>
+
+    <!-- 로그인 후 -->
+    <section id="mainView" hidden class="stack">
+      <div class="card stack" style="gap:9px">
+        <div class="row-between">
+          <strong class="small">연결 상태</strong>
+          <button class="sm" id="recheck">새로고침</button>
+        </div>
+        <div class="conn" id="connRows"></div>
+      </div>
+
+      <!-- 연결 신청 -->
+      <div class="card stack" id="claimCard" hidden>
+        <p class="small" style="margin:0" id="claimHelp"></p>
+        <button id="submitClaim" class="primary">이 계정으로 연결 신청</button>
+      </div>
+
+      <div class="card" id="summaryCard" hidden>
+        <dl class="kv">
+          <dt>달란트 보유자</dt><dd id="users">—</dd>
+          <dt>누적 지급</dt><dd id="points">—</dd>
+        </dl>
+      </div>
+
+      <div class="row">
+        <button id="sync" class="primary" style="flex:1">지금 동기화</button>
+        <button id="settings">설정</button>
+        <button id="logout">로그아웃</button>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

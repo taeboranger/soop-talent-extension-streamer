@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>SoopTalent 설정</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+    section { margin-bottom: 26px; }
+    .rule-grid { display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; align-items: center; }
+    .rule-grid .label { font-weight: 500; }
+    .rule-grid .hint { grid-column: 1 / -1; margin-top: -6px; color: var(--fg-muted); font-size: 12.5px; }
+    .actions { position: sticky; bottom: 0; background: var(--bg);
+               border-top: 1px solid var(--line); padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <header class="stack" style="margin-bottom:22px">
+    <div class="row-between">
+      <h1>SoopTalent 설정</h1>
+      <span id="state" class="badge warn">확인 중</span>
+    </div>
+    <p class="muted small" style="margin:0">
+      처음 설정하시나요? <a href="guide.html" target="_blank">단계별 가이드를 먼저 보세요</a>
+    </p>
+  </header>
+
+  <div id="message" class="notice" style="margin-bottom:18px"></div>
+
+  <!-- 1. 계정 -->
+  <section>
+    <h2>1. 계정</h2>
+
+    <div class="card stack" id="loggedOutPanel" hidden>
+      <p class="muted small" style="margin:0">
+        로그인이 필요합니다. 확장 아이콘을 눌러 로그인해 주세요.
+      </p>
+    </div>
+
+    <div class="card stack" id="accountPanel" hidden>
+      <dl class="kv">
+        <dt>서버</dt><dd id="curServer">—</dd>
+        <dt>계정</dt><dd id="curAccount">—</dd>
+        <dt>연결된 스트리머</dt><dd id="curBid">—</dd>
+      </dl>
+      <div class="row">
+        <button id="logout" class="danger">로그아웃</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 달란트 기준 -->
+  <section id="rulesSection" hidden>
+    <h2>2. 달란트 기준</h2>
+    <p class="muted small">
+      전부 기본값이 들어 있습니다. 그대로 두셔도 정상 동작합니다.
+      변경한 값은 <strong>저장 이후 발생하는 활동부터</strong> 적용됩니다.
+    </p>
+
+    <div class="card stack">
+      <h3 style="margin:0;font-size:14px">시청 체류</h3>
+      <div class="rule-grid">
+        <span class="label">지급 주기</span>
+        <span><input type="number" id="stay.intervalMinutes" min="1" max="120"> 분</span>
+        <span class="label">회당 달란트</span>
+        <span><input type="number" id="stay.points" min="0" max="10000"> 달란트</span>
+        <span class="label">세션 유지 유예</span>
+        <span><input type="number" id="stay.graceSeconds" min="0" max="900"> 초</span>
+        <span class="hint">잠깐 끊겨도 이 시간 안에 다시 접속하면 같은 시청으로 봅니다.</span>
+      </div>
+    </div>
+
+    <div class="card stack" style="margin-top:12px">
+      <h3 style="margin:0;font-size:14px">채팅</h3>
+      <div class="rule-grid">
+        <span class="label">채팅 1건당</span>
+        <span><input type="number" id="chat.points" min="0" max="10000"> 달란트</span>
+        <span class="label">최소 글자 수</span>
+        <span><input type="number" id="chat.minLength" min="1" max="50"> 자</span>
+        <span class="label">분당 인정 건수</span>
+        <span><input type="number" id="chat.perMinuteCap" min="1" max="60"> 건</span>
+        <span class="label">하루 최대</span>
+        <span><input type="number" id="chat.dailyCap" min="0" max="100000"> 달란트</span>
+        <span class="hint">도배로 달란트를 쌓는 것을 막는 값입니다. 너무 낮추면 활발한 시청자가 손해를 봅니다.</span>
+      </div>
+    </div>
+
+    <div class="card stack" style="margin-top:12px">
+      <h3 style="margin:0;font-size:14px">일별 랭킹 가산점</h3>
+      <div class="rule-grid">
+        <span class="label">1위 달란트</span>
+        <span><input type="number" id="rank.topPoints" min="0" max="100000"> 달란트</span>
+        <span class="hint">100위까지 순위에 따라 달란트가 줄어듭니다. 1위 100이면 50위는 51입니다.</span>
+        <span class="label"><label for="rank.enableWatch">참여시간 랭킹 반영</label></span>
+        <span><input type="checkbox" id="rank.enableWatch"></span>
+        <span class="label"><label for="rank.enableChat">채팅입력 랭킹 반영</label></span>
+        <span><input type="checkbox" id="rank.enableChat"></span>
+      </div>
+    </div>
+
+    <div class="card stack" style="margin-top:12px">
+      <h3 style="margin:0;font-size:14px">후원 · 구독 · 팬클럽</h3>
+      <div class="rule-grid">
+        <span class="label">별풍선 1개당</span>
+        <span><input type="number" id="donation.starBalloonRate" min="0" max="10000"> 달란트</span>
+        <span class="label">애드벌룬 1개당</span>
+        <span><input type="number" id="donation.adBalloonRate" min="0" max="10000"> 달란트</span>
+        <span class="label">구독 기본 달란트</span>
+        <span><input type="number" id="subscribe.base" min="0" max="100000"> 달란트</span>
+        <span class="label">구독 개월당</span>
+        <span><input type="number" id="subscribe.perMonth" min="0" max="10000"> 달란트</span>
+        <span class="label">개월 수 상한</span>
+        <span><input type="number" id="subscribe.maxMonths" min="1" max="600"> 개월</span>
+        <span class="label">팬클럽 가입</span>
+        <span><input type="number" id="fanclub.joinPoints" min="0" max="100000"> 달란트</span>
+        <span class="hint">팬클럽 가입은 최초 1회만 지급됩니다.</span>
+      </div>
+    </div>
+
+    <div class="card stack" style="margin-top:12px">
+      <h3 style="margin:0;font-size:14px">게시판 수동 지급</h3>
+      <div class="rule-grid">
+        <span class="label">게시글</span>
+        <span><input type="number" id="manual.postPoints" min="0" max="100000"> 달란트</span>
+        <span class="label">댓글</span>
+        <span><input type="number" id="manual.commentPoints" min="0" max="100000"> 달란트</span>
+        <span class="hint">방송국 게시판의 글·댓글 옆 버튼을 눌렀을 때 지급되는 기본 달란트입니다.</span>
+      </div>
+    </div>
+
+    <div class="actions row">
+      <button id="save" class="primary">저장</button>
+      <button id="reset">기본값으로 되돌리기</button>
+    </div>
+  </section>
+
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
