@@ -107,22 +107,20 @@ function fillForm(rules) {
     else el.value = v ?? 0;
   }
   $("rank.maxRank").value=rules.rank?.maxRank??100;
-  $("rank.autoDecrease").checked=rules.rank?.decreasePerRank==null;
   $("rank.decreasePerRank").value=rules.rank?.decreasePerRank??1;
   refreshRankPreview();
 }
 
 function refreshRankPreview() {
   const top=Number($("rank.topPoints").value), limit=Number($("rank.maxRank").value);
-  const auto=$("rank.autoDecrease").checked, step=Number($("rank.decreasePerRank").value);
-  $("rank.decreasePerRank").disabled=auto;
+  const decrease=$("rank.decreasePerRank"), step=Number(decrease.value);
   const preview=$("rankPreview");
-  if(!Number.isInteger(top)||top<0||!Number.isInteger(limit)||limit<0||limit>100||(!auto&&(!Number.isInteger(step)||step<0))){preview.textContent="유효한 정수를 입력해 주세요";return;}
+  if(!Number.isInteger(top)||top<0||!Number.isInteger(limit)||limit<0||limit>100||!decrease.checkValidity()){preview.textContent="유효한 정수를 입력해 주세요";return;}
   if(limit===0||top===0){preview.textContent="랭킹 가산점을 지급하지 않습니다";return;}
   const ranks=[...new Set([1,2,10,50,limit,limit+1,100])].filter(rank=>rank<=100).sort((a,b)=>a-b);
-  preview.textContent=unitText(ranks.map(rank=>`${rank}위 ${(rank>limit?0:Math.max(0,auto?Math.ceil(top*(101-rank)/100):top-step*(rank-1))).toLocaleString("ko-KR")} 달란트`).join(" · "));
+  preview.textContent=unitText(ranks.map(rank=>`${rank}위 ${(rank>limit?0:Math.max(0,top-step*(rank-1))).toLocaleString("ko-KR")} 달란트`).join(" · "));
 }
-for(const id of ["rank.topPoints","rank.maxRank","rank.autoDecrease","rank.decreasePerRank"]) $(id).addEventListener("input",refreshRankPreview);
+for(const id of ["rank.topPoints","rank.maxRank","rank.decreasePerRank"]) $(id).addEventListener("input",refreshRankPreview);
 
 function readForm() {
   const rules = {};
@@ -131,9 +129,10 @@ function readForm() {
     if (!el) continue;
     setPath(rules, id, el.type === "checkbox" ? el.checked : Number(el.value));
   }
-  rules.rank.decreasePerRank=$("rank.autoDecrease").checked?null:Number($("rank.decreasePerRank").value);
+  const decrease=$("rank.decreasePerRank");
+  rules.rank.decreasePerRank=Number(decrease.value);
   if(!Number.isInteger(rules.rank.maxRank)||rules.rank.maxRank<0||rules.rank.maxRank>100)throw new Error("지급 순위는 0~100위의 정수로 입력해 주세요.");
-  if(rules.rank.decreasePerRank!==null&&(!Number.isInteger(rules.rank.decreasePerRank)||rules.rank.decreasePerRank<0))throw new Error("한 순위당 감소량은 0 이상의 정수로 입력해 주세요.");
+  if(!decrease.checkValidity())throw new Error("한 순위당 감소량은 0~2147483647 범위의 정수로 입력해 주세요.");
   return rules;
 }
 
