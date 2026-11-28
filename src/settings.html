@@ -90,7 +90,15 @@
       <div class="rule-grid">
         <span class="label">1위 달란트</span>
         <span><input type="number" id="rank.topPoints" min="0" max="100000"> 달란트</span>
-        <span class="hint">100위까지 순위에 따라 달란트가 줄어듭니다. 1위 100이면 50위는 51입니다.</span>
+        <span class="label"><label for="rank.maxRank">지급 순위</label></span>
+        <span><input type="number" id="rank.maxRank" min="0" max="100" step="1"> 위까지</span>
+        <span class="label"><label for="rank.autoDecrease">자동 감소 (기존 방식)</label></span>
+        <span><input type="checkbox" id="rank.autoDecrease" checked></span>
+        <span class="label"><label for="rank.decreasePerRank">한 순위당 감소량</label></span>
+        <span><input type="number" id="rank.decreasePerRank" min="0" max="100000" step="1" value="1" disabled> 달란트</span>
+        <span class="hint">자동 감소를 끄면 감소량을 직접 정할 수 있습니다. 감소량 0은 동일 금액, 지급 순위 0은 지급 중지입니다. 계산 금액이 0 이하면 지급하지 않습니다.</span>
+        <span class="hint" id="rankPreview" role="status"></span>
+        <span class="hint">시청시간·채팅 랭킹에 공통 적용됩니다. 이후 새로 적립하는 랭킹에 적용되며, 이미 지급한 금액은 바뀌지 않습니다.</span>
         <span class="label"><label for="rank.enableWatch">참여시간 랭킹 반영</label></span>
         <span><input type="checkbox" id="rank.enableWatch"></span>
         <span class="label"><label for="rank.enableChat">채팅입력 랭킹 반영</label></span>
